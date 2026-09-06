@@ -1,0 +1,22 @@
+{
+    "sourceFile": "package.json",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1782637234718,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1782637261071,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,8 +1,8 @@\n {\n   \"name\": \"farecheck-lucena\",\n   \"main\": \"expo-router/entry\",\n-  \"version\": \"1.2.0\",\n+  \"version\": \"1.0.0\",\n   \"dependencies\": {\n     \"@maplibre/maplibre-react-native\": \"^11.3.6\",\n     \"@react-native-async-storage/async-storage\": \"2.2.0\",\n     \"expo\": \"~56.0.12\",\n"
+                }
+            ],
+            "date": 1782637234718,
+            "name": "Commit-0",
+            "content": "{\n  \"name\": \"farecheck-lucena\",\n  \"main\": \"expo-router/entry\",\n  \"version\": \"1.2.0\",\n  \"dependencies\": {\n    \"@maplibre/maplibre-react-native\": \"^11.3.6\",\n    \"@react-native-async-storage/async-storage\": \"2.2.0\",\n    \"expo\": \"~56.0.12\",\n    \"expo-constants\": \"~56.0.18\",\n    \"expo-dev-client\": \"~56.0.20\",\n    \"expo-font\": \"~56.0.7\",\n    \"expo-linking\": \"~56.0.14\",\n    \"expo-location\": \"~56.0.18\",\n    \"expo-router\": \"~56.2.11\",\n    \"expo-splash-screen\": \"~56.0.10\",\n    \"expo-status-bar\": \"~56.0.4\",\n    \"expo-symbols\": \"~56.0.6\",\n    \"expo-web-browser\": \"~56.0.5\",\n    \"nativewind\": \"^4.2.6\",\n    \"react\": \"19.2.3\",\n    \"react-dom\": \"19.2.3\",\n    \"react-native\": \"0.85.3\",\n    \"react-native-reanimated\": \"^4.3.1\",\n    \"react-native-safe-area-context\": \"~5.7.0\",\n    \"react-native-screens\": \"4.25.2\",\n    \"react-native-web\": \"~0.21.0\",\n    \"react-native-worklets\": \"0.8.3\",\n    \"tailwindcss\": \"^3.4.19\"\n  },\n  \"devDependencies\": {\n    \"@types/react\": \"~19.2.2\",\n    \"typescript\": \"~6.0.3\"\n  },\n  \"scripts\": {\n    \"start\": \"expo start\",\n    \"android\": \"expo run:android\",\n    \"ios\": \"expo run:ios\",\n    \"web\": \"expo start --web\"\n  },\n  \"private\": true\n}\n"
+        }
+    ]
+}

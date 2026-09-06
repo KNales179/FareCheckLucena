@@ -1,0 +1,18 @@
+{
+    "sourceFile": "components/common/AppButton.tsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1782628416881,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1782628416881,
+            "name": "Commit-0",
+            "content": "import React from \"react\";\r\nimport {\r\n  ActivityIndicator,\r\n  StyleSheet,\r\n  Text,\r\n  TouchableOpacity,\r\n  ViewStyle,\r\n} from \"react-native\";\r\n\r\ntype ButtonVariant = \"primary\" | \"secondary\" | \"danger\";\r\n\r\ntype Props = {\r\n  title: string;\r\n  onPress: () => void;\r\n  disabled?: boolean;\r\n  loading?: boolean;\r\n  style?: ViewStyle;\r\n  variant?: ButtonVariant;\r\n};\r\n\r\nexport default function AppButton({\r\n  title,\r\n  onPress,\r\n  disabled,\r\n  loading,\r\n  style,\r\n  variant = \"primary\",\r\n}: Props) {\r\n  const isDisabled = disabled || loading;\r\n\r\n  return (\r\n    <TouchableOpacity\r\n      activeOpacity={0.86}\r\n      onPress={onPress}\r\n      disabled={isDisabled}\r\n      style={[\r\n        styles.button,\r\n        variant === \"primary\" && styles.primaryButton,\r\n        variant === \"secondary\" && styles.secondaryButton,\r\n        variant === \"danger\" && styles.dangerButton,\r\n        isDisabled && styles.disabled,\r\n        style,\r\n      ]}\r\n    >\r\n      {loading ? (\r\n        <ActivityIndicator\r\n          color={variant === \"secondary\" ? \"#2563EB\" : \"#FFFFFF\"}\r\n        />\r\n      ) : (\r\n        <Text\r\n          style={[\r\n            styles.text,\r\n            variant === \"primary\" && styles.primaryText,\r\n            variant === \"secondary\" && styles.secondaryText,\r\n            variant === \"danger\" && styles.dangerText,\r\n          ]}\r\n        >\r\n          {title}\r\n        </Text>\r\n      )}\r\n    </TouchableOpacity>\r\n  );\r\n}\r\n\r\nconst styles = StyleSheet.create({\r\n  button: {\r\n    height: 54,\r\n    borderRadius: 24,\r\n    alignItems: \"center\",\r\n    justifyContent: \"center\",\r\n  },\r\n  primaryButton: {\r\n    backgroundColor: \"#2563EB\",\r\n    shadowColor: \"#2563EB\",\r\n    shadowOffset: {\r\n      width: 0,\r\n      height: 6,\r\n    },\r\n    shadowOpacity: 0.16,\r\n    shadowRadius: 10,\r\n    elevation: 3,\r\n  },\r\n  secondaryButton: {\r\n    backgroundColor: \"#EFF6FF\",\r\n    borderWidth: 1,\r\n    borderColor: \"#DBEAFE\",\r\n  },\r\n  dangerButton: {\r\n    backgroundColor: \"#DC2626\",\r\n  },\r\n  disabled: {\r\n    opacity: 0.5,\r\n  },\r\n  text: {\r\n    fontSize: 16,\r\n    fontWeight: \"800\",\r\n  },\r\n  primaryText: {\r\n    color: \"#FFFFFF\",\r\n  },\r\n  secondaryText: {\r\n    color: \"#2563EB\",\r\n  },\r\n  dangerText: {\r\n    color: \"#FFFFFF\",\r\n  },\r\n});"
+        }
+    ]
+}

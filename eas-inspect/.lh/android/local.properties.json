@@ -1,0 +1,18 @@
+{
+    "sourceFile": "android/local.properties",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1782466085408,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1782466085407,
+            "name": "Commit-0",
+            "content": "echo sdk.dir=C:/Users/Labay/AppData/Local/Android/Sdk> android\\local.properties"
+        }
+    ]
+}

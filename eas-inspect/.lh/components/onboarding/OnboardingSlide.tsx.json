@@ -1,0 +1,18 @@
+{
+    "sourceFile": "components/onboarding/OnboardingSlide.tsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1782628056923,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1782628056923,
+            "name": "Commit-0",
+            "content": "import React from \"react\";\r\nimport { StyleSheet, Text, View } from \"react-native\";\r\n\r\ntype Props = {\r\n  icon: string;\r\n  title: string;\r\n  description: string;\r\n};\r\n\r\nexport default function OnboardingSlide({ icon, title, description }: Props) {\r\n  return (\r\n    <View style={styles.container}>\r\n      <View style={styles.iconCircle}>\r\n        <Text style={styles.icon}>{icon}</Text>\r\n      </View>\r\n\r\n      <Text style={styles.title}>{title}</Text>\r\n      <Text style={styles.description}>{description}</Text>\r\n    </View>\r\n  );\r\n}\r\n\r\nconst styles = StyleSheet.create({\r\n  container: {\r\n    flex: 1,\r\n    justifyContent: \"center\",\r\n    paddingHorizontal: 28,\r\n  },\r\n  iconCircle: {\r\n    width: 112,\r\n    height: 112,\r\n    borderRadius: 34,\r\n    backgroundColor: \"#EFF6FF\",\r\n    borderWidth: 1,\r\n    borderColor: \"#DBEAFE\",\r\n    alignItems: \"center\",\r\n    justifyContent: \"center\",\r\n    alignSelf: \"center\",\r\n    marginBottom: 32,\r\n  },\r\n  icon: {\r\n    fontSize: 48,\r\n  },\r\n  title: {\r\n    fontSize: 28,\r\n    fontWeight: \"900\",\r\n    color: \"#0F172A\",\r\n    textAlign: \"center\",\r\n    marginBottom: 14,\r\n  },\r\n  description: {\r\n    fontSize: 16,\r\n    lineHeight: 24,\r\n    fontWeight: \"600\",\r\n    color: \"#64748B\",\r\n    textAlign: \"center\",\r\n  },\r\n});"
+        }
+    ]
+}

@@ -1,0 +1,22 @@
+{
+    "sourceFile": "types/place.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1782548981842,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1782554896869,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -16,18 +16,52 @@\n   source?: LucenaPlaceSource;\r\n   searchableText?: string;\r\n };\r\n \r\n+export type LucenaPlacesMetadata = {\r\n+  enabled?: boolean;\r\n+  version: number;\r\n+  dataType?: string;\r\n+  source?: string;\r\n+  generatedAt?: string | null;\r\n+  updatedAt?: string | null;\r\n+  count?: number;\r\n+  hash?: string | null;\r\n+  endpoint?: string;\r\n+};\r\n+\r\n export type LucenaPlacesIndex = {\r\n   version: number;\r\n   dataType: string;\r\n   source: string;\r\n   sourceFiles?: string[];\r\n   generatedAt: string;\r\n   license?: Record<string, any>;\r\n   summary?: Record<string, any>;\r\n+  metadata?: LucenaPlacesMetadata;\r\n   places: LucenaPlace[];\r\n };\r\n \r\n export type LucenaPlaceSearchResult = LucenaPlace & {\r\n   score: number;\r\n+};\r\n+\r\n+export type PlacesLoadSource = \"saved\" | \"embedded\";\r\n+\r\n+export type PlacesLoadResult = {\r\n+  source: PlacesLoadSource;\r\n+  placesIndex: LucenaPlacesIndex;\r\n+};\r\n+\r\n+export type PlacesUpdateStatus =\r\n+  | \"updated\"\r\n+  | \"already-up-to-date\"\r\n+  | \"disabled\"\r\n+  | \"manifest-unavailable\"\r\n+  | \"download-failed\"\r\n+  | \"invalid-download\";\r\n+\r\n+export type PlacesUpdateResult = {\r\n+  status: PlacesUpdateStatus;\r\n+  placesIndex: LucenaPlacesIndex;\r\n+  message: string;\r\n };\n\\ No newline at end of file\n"
+                }
+            ],
+            "date": 1782548981842,
+            "name": "Commit-0",
+            "content": "export type LucenaPlaceSource = {\r\n  provider: string;\r\n  osmId?: string | null;\r\n  tags?: Record<string, any>;\r\n};\r\n\r\nexport type LucenaPlace = {\r\n  id: string;\r\n  name: string;\r\n  category: string;\r\n  type: string;\r\n  barangay: string | null;\r\n  lat: number;\r\n  lng: number;\r\n  aliases: string[];\r\n  source?: LucenaPlaceSource;\r\n  searchableText?: string;\r\n};\r\n\r\nexport type LucenaPlacesIndex = {\r\n  version: number;\r\n  dataType: string;\r\n  source: string;\r\n  sourceFiles?: string[];\r\n  generatedAt: string;\r\n  license?: Record<string, any>;\r\n  summary?: Record<string, any>;\r\n  places: LucenaPlace[];\r\n};\r\n\r\nexport type LucenaPlaceSearchResult = LucenaPlace & {\r\n  score: number;\r\n};"
+        }
+    ]
+}

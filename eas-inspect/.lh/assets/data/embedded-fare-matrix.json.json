@@ -1,0 +1,18 @@
+{
+    "sourceFile": "assets/data/embedded-fare-matrix.json",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1782536207455,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1782536207455,
+            "name": "Commit-0",
+            "content": "{\r\n  \"version\": 1,\r\n  \"baseFare\": 20,\r\n  \"includedKm\": 2,\r\n  \"perKm\": 5,\r\n  \"discountPercent\": 20,\r\n  \"source\": \"TFRO/City Fare Matrix\"\r\n}"
+        }
+    ]
+}

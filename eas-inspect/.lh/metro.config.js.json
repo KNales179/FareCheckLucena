@@ -1,0 +1,22 @@
+{
+    "sourceFile": "metro.config.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1782491841538,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1782640315603,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -2,7 +2,9 @@\n const { withNativeWind } = require(\"nativewind/metro\");\r\n \r\n const config = getDefaultConfig(__dirname);\r\n \r\n+config.resolver.assetExts.push(\"db\");\r\n+\r\n module.exports = withNativeWind(config, {\r\n   input: \"./global.css\",\r\n });\n\\ No newline at end of file\n"
+                }
+            ],
+            "date": 1782491841538,
+            "name": "Commit-0",
+            "content": "const { getDefaultConfig } = require(\"expo/metro-config\");\r\nconst { withNativeWind } = require(\"nativewind/metro\");\r\n\r\nconst config = getDefaultConfig(__dirname);\r\n\r\nmodule.exports = withNativeWind(config, {\r\n  input: \"./global.css\",\r\n});"
+        }
+    ]
+}

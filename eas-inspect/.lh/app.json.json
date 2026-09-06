@@ -1,0 +1,22 @@
+{
+    "sourceFile": "app.json",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1782536996705,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1782637254765,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,9 +1,9 @@\n {\n   \"expo\": {\n     \"name\": \"FareCheck-Lucena\",\n     \"slug\": \"FareCheck-Lucena\",\n-    \"version\": \"1.0.0\",\n+    \"version\": \"1.1.0\",\n     \"orientation\": \"portrait\",\n     \"icon\": \"./assets/images/FareCheck.png\",\n     \"scheme\": \"farechecklucena\",\n     \"userInterfaceStyle\": \"automatic\",\n@@ -38,7 +38,13 @@\n       ]\n     ],\n     \"experiments\": {\n       \"typedRoutes\": true\n+    },\n+    \"extra\": {\n+      \"router\": {},\n+      \"eas\": {\n+        \"projectId\": \"35eb8fea-34a4-4078-abe3-1372c7ccc58f\"\n+      }\n     }\n   }\n }\n"
+                }
+            ],
+            "date": 1782536996705,
+            "name": "Commit-0",
+            "content": "{\n  \"expo\": {\n    \"name\": \"FareCheck-Lucena\",\n    \"slug\": \"FareCheck-Lucena\",\n    \"version\": \"1.0.0\",\n    \"orientation\": \"portrait\",\n    \"icon\": \"./assets/images/FareCheck.png\",\n    \"scheme\": \"farechecklucena\",\n    \"userInterfaceStyle\": \"automatic\",\n    \"ios\": {\n      \"supportsTablet\": true\n    },\n    \"android\": {\n      \"adaptiveIcon\": {\n        \"backgroundColor\": \"#E6F4FE\",\n        \"foregroundImage\": \"./assets/images/FareCheck.png\",\n        \"backgroundImage\": \"./assets/images/FareCheck.png\",\n        \"monochromeImage\": \"./assets/images/FareCheck.png\"\n      },\n      \"predictiveBackGestureEnabled\": false,\n      \"package\": \"com.todago.FareCheckLucena\"\n    },\n    \"web\": {\n      \"bundler\": \"metro\",\n      \"output\": \"static\",\n      \"favicon\": \"./assets/images/FareCheck.png\"\n    },\n    \"plugins\": [\n      \"expo-router\",\n      \"@maplibre/maplibre-react-native\",\n      [\n        \"expo-splash-screen\",\n        {\n          \"image\": \"./assets/images/FareCheck.png\",\n          \"resizeMode\": \"contain\",\n          \"backgroundColor\": \"#ffffff\"\n        }\n      ]\n    ],\n    \"experiments\": {\n      \"typedRoutes\": true\n    }\n  }\n}\n"
+        }
+    ]
+}

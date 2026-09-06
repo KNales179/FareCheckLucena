@@ -1,0 +1,30 @@
+{
+    "sourceFile": "app/_layout.tsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 3,
+            "patches": [
+                {
+                    "date": 1782491878139,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1782621620783,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -0,0 +1,26 @@\n+import \"../global.css\";\n+\n+import { Stack } from \"expo-router\";\n+import { StatusBar } from \"expo-status-bar\";\n+\n+export default function RootLayout() {\n+  return (\n+    <>\n+      <StatusBar style=\"dark\" backgroundColor=\"#FFFFFF\" />\n+      <Stack\n+        screenOptions={{\n+          headerShown: false,\n+          animation: \"fade\",\n+          contentStyle: {\n+            backgroundColor: \"#FFFFFF\",\n+          },\n+        }}\n+      >\n+        <Stack.Screen name=\"index\" />\n+        <Stack.Screen name=\"onboarding/index\" />\n+        <Stack.Screen name=\"map/index\" />\n+        <Stack.Screen name=\"+not-found\" />\n+      </Stack>\n+    </>\n+  );\n+}\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1782621944124,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -5,9 +5,10 @@\n \n export default function RootLayout() {\n   return (\n     <>\n-      <StatusBar style=\"dark\" backgroundColor=\"#FFFFFF\" />\n+      <StatusBar style=\"dark\" />\n+\n       <Stack\n         screenOptions={{\n           headerShown: false,\n           animation: \"fade\",\n@@ -22,23 +23,5 @@\n         <Stack.Screen name=\"+not-found\" />\n       </Stack>\n     </>\n   );\n-}\n-import \"../global.css\";\n-\n-import { Stack } from \"expo-router\";\n-import { StatusBar } from \"expo-status-bar\";\n-\n-export default function RootLayout() {\n-  return (\n-    <>\n-      <StatusBar style=\"dark\" />\n-      <Stack screenOptions={{ headerShown: false }}>\n-        <Stack.Screen name=\"index\" />\n-        <Stack.Screen name=\"onboarding/index\" />\n-        <Stack.Screen name=\"map/index\" />\n-        <Stack.Screen name=\"+not-found\" />\n-      </Stack>\n-    </>\n-  );\n }\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1782628022424,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -12,9 +12,9 @@\n         screenOptions={{\n           headerShown: false,\n           animation: \"fade\",\n           contentStyle: {\n-            backgroundColor: \"#FFFFFF\",\n+            backgroundColor: \"#F8FAFC\",\n           },\n         }}\n       >\n         <Stack.Screen name=\"index\" />\n"
+                }
+            ],
+            "date": 1782491878139,
+            "name": "Commit-0",
+            "content": "import \"../global.css\";\n\nimport { Stack } from \"expo-router\";\nimport { StatusBar } from \"expo-status-bar\";\n\nexport default function RootLayout() {\n  return (\n    <>\n      <StatusBar style=\"dark\" />\n      <Stack screenOptions={{ headerShown: false }}>\n        <Stack.Screen name=\"index\" />\n        <Stack.Screen name=\"onboarding/index\" />\n        <Stack.Screen name=\"map/index\" />\n        <Stack.Screen name=\"+not-found\" />\n      </Stack>\n    </>\n  );\n}"
+        }
+    ]
+}

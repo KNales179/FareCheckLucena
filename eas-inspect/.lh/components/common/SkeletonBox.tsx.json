@@ -1,0 +1,22 @@
+{
+    "sourceFile": "components/common/SkeletonBox.tsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1782628444776,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1782628453884,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,62 +0,0 @@\n-import React, { useEffect, useRef } from \"react\";\r\n-import { Animated, StyleSheet, ViewStyle } from \"react-native\";\r\n-\r\n-type Props = {\r\n-  width?: number | string;\r\n-  height?: number;\r\n-  borderRadius?: number;\r\n-  style?: ViewStyle;\r\n-};\r\n-\r\n-export default function SkeletonBox({\r\n-  width = \"100%\",\r\n-  height = 16,\r\n-  borderRadius = 12,\r\n-  style,\r\n-}: Props) {\r\n-  const opacity = useRef(new Animated.Value(0.45)).current;\r\n-\r\n-  useEffect(() => {\r\n-    const animation = Animated.loop(\r\n-      Animated.sequence([\r\n-        Animated.timing(opacity, {\r\n-          toValue: 1,\r\n-          duration: 700,\r\n-          useNativeDriver: true,\r\n-        }),\r\n-        Animated.timing(opacity, {\r\n-          toValue: 0.45,\r\n-          duration: 700,\r\n-          useNativeDriver: true,\r\n-        }),\r\n-      ])\r\n-    );\r\n-\r\n-    animation.start();\r\n-\r\n-    return () => {\r\n-      animation.stop();\r\n-    };\r\n-  }, [opacity]);\r\n-\r\n-  return (\r\n-    <Animated.View\r\n-      style={[\r\n-        styles.box,\r\n-        {\r\n-          width,\r\n-          height,\r\n-          borderRadius,\r\n-          opacity,\r\n-        },\r\n-        style,\r\n-      ]}\r\n-    />\r\n-  );\r\n-}\r\n-\r\n-const styles = StyleSheet.create({\r\n-  box: {\r\n-    backgroundColor: \"#E2E8F0\",\r\n-  },\r\n-});\n\\ No newline at end of file\n"
+                }
+            ],
+            "date": 1782628444776,
+            "name": "Commit-0",
+            "content": "import React, { useEffect, useRef } from \"react\";\r\nimport { Animated, StyleSheet, ViewStyle } from \"react-native\";\r\n\r\ntype Props = {\r\n  width?: number | string;\r\n  height?: number;\r\n  borderRadius?: number;\r\n  style?: ViewStyle;\r\n};\r\n\r\nexport default function SkeletonBox({\r\n  width = \"100%\",\r\n  height = 16,\r\n  borderRadius = 12,\r\n  style,\r\n}: Props) {\r\n  const opacity = useRef(new Animated.Value(0.45)).current;\r\n\r\n  useEffect(() => {\r\n    const animation = Animated.loop(\r\n      Animated.sequence([\r\n        Animated.timing(opacity, {\r\n          toValue: 1,\r\n          duration: 700,\r\n          useNativeDriver: true,\r\n        }),\r\n        Animated.timing(opacity, {\r\n          toValue: 0.45,\r\n          duration: 700,\r\n          useNativeDriver: true,\r\n        }),\r\n      ])\r\n    );\r\n\r\n    animation.start();\r\n\r\n    return () => {\r\n      animation.stop();\r\n    };\r\n  }, [opacity]);\r\n\r\n  return (\r\n    <Animated.View\r\n      style={[\r\n        styles.box,\r\n        {\r\n          width,\r\n          height,\r\n          borderRadius,\r\n          opacity,\r\n        },\r\n        style,\r\n      ]}\r\n    />\r\n  );\r\n}\r\n\r\nconst styles = StyleSheet.create({\r\n  box: {\r\n    backgroundColor: \"#E2E8F0\",\r\n  },\r\n});"
+        }
+    ]
+}
