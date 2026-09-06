@@ -1,0 +1,18 @@
+{
+    "sourceFile": "app/+not-found.tsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1782556806856,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1782556806856,
+            "name": "Commit-0",
+            "content": "import { Link, Stack } from \"expo-router\";\nimport { StyleSheet, Text, View } from \"react-native\";\n\nexport default function NotFoundScreen() {\n  return (\n    <>\n      <Stack.Screen options={{ title: \"Oops!\" }} />\n      <View style={styles.container}>\n        <Text style={styles.title}>This screen does not exist.</Text>\n\n        <Link href=\"/onboarding\" style={styles.link}>\n          <Text style={styles.linkText}>Go back</Text>\n        </Link>\n      </View>\n    </>\n  );\n}\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    alignItems: \"center\",\n    justifyContent: \"center\",\n    padding: 20,\n    backgroundColor: \"#F8FAFC\",\n  },\n  title: {\n    fontSize: 20,\n    fontWeight: \"800\",\n    color: \"#0F172A\",\n  },\n  link: {\n    marginTop: 15,\n    paddingVertical: 15,\n  },\n  linkText: {\n    fontSize: 14,\n    color: \"#0F4CA8\",\n    fontWeight: \"700\",\n  },\n});"
+        }
+    ]
+}

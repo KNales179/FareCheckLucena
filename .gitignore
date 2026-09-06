@@ -36,6 +36,23 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
+farecheck-dir.txt
+
+FareCheck-Lucena-Backend/
+
 # generated native folders
 /ios
-/android
+
+# Keep android/ because FareCheck has custom native GraphHopper code/assets.
+# Ignore only Android build/cache files.
+android/.gradle/
+android/build/
+android/app/build/
+android/app/.cxx/
+android/local.properties
+android/app/debug.keystore
+
+data/routing/*.osm.pbf
+data/routing/graphhopper/*.jar
+data/routing/graphhopper/lucena-gh/
+data/routing/lucena-highways.osm.pbf

@@ -1,0 +1,18 @@
+{
+    "sourceFile": "nativewind-env.d.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1782491863055,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1782491863055,
+            "name": "Commit-0",
+            "content": "/// <reference types=\"nativewind/types\" />"
+        }
+    ]
+}

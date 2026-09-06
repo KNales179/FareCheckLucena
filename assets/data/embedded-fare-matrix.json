@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "baseFare": 20,
+  "includedKm": 2,
+  "perKm": 5,
+  "discountPercent": 20,
+  "source": "TFRO/City Fare Matrix"
+}

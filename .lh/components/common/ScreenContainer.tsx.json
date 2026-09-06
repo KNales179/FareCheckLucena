@@ -1,0 +1,18 @@
+{
+    "sourceFile": "components/common/ScreenContainer.tsx",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1782628437242,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1782628437242,
+            "name": "Commit-0",
+            "content": "import React from \"react\";\r\nimport { SafeAreaView, StyleSheet, ViewStyle } from \"react-native\";\r\n\r\ntype Props = {\r\n  children: React.ReactNode;\r\n  style?: ViewStyle;\r\n};\r\n\r\nexport default function ScreenContainer({ children, style }: Props) {\r\n  return <SafeAreaView style={[styles.container, style]}>{children}</SafeAreaView>;\r\n}\r\n\r\nconst styles = StyleSheet.create({\r\n  container: {\r\n    flex: 1,\r\n    backgroundColor: \"#F8FAFC\",\r\n  },\r\n});"
+        }
+    ]
+}

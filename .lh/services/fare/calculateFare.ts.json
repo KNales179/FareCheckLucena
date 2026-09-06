@@ -1,0 +1,18 @@
+{
+    "sourceFile": "services/fare/calculateFare.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1782556686918,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1782556686918,
+            "name": "Commit-0",
+            "content": "import type { FareMatrix } from \"../../types/fare\";\r\n\r\nexport type FareDistanceRoundingMode = \"ceil\" | \"floor\" | \"exact\";\r\n\r\nexport type CalculateFareInput = {\r\n  fareMatrix: FareMatrix;\r\n  distanceKm: number;\r\n  isDiscounted: boolean;\r\n\r\n  /**\r\n   * Default is \"ceil\" because many fare rules count succeeding kilometers\r\n   * as whole chargeable kilometers.\r\n   *\r\n   * We can change this later if TFRO matrix says otherwise.\r\n   */\r\n  roundingMode?: FareDistanceRoundingMode;\r\n};\r\n\r\nexport type FareCalculationResult = {\r\n  distanceKm: number;\r\n  chargedDistanceKm: number;\r\n\r\n  baseFare: number;\r\n  includedKm: number;\r\n  perKm: number;\r\n\r\n  rawAdditionalKm: number;\r\n  chargedAdditionalKm: number;\r\n  additionalFare: number;\r\n\r\n  grossFare: number;\r\n\r\n  isDiscounted: boolean;\r\n  discountPercent: number;\r\n  discountAmount: number;\r\n\r\n  finalFare: number;\r\n};\r\n\r\nfunction roundMoney(value: number) {\r\n  return Math.round(value * 100) / 100;\r\n}\r\n\r\nfunction getChargedAdditionalKm(\r\n  rawAdditionalKm: number,\r\n  roundingMode: FareDistanceRoundingMode\r\n) {\r\n  if (rawAdditionalKm <= 0) return 0;\r\n\r\n  if (roundingMode === \"floor\") {\r\n    return Math.floor(rawAdditionalKm);\r\n  }\r\n\r\n  if (roundingMode === \"exact\") {\r\n    return rawAdditionalKm;\r\n  }\r\n\r\n  return Math.ceil(rawAdditionalKm);\r\n}\r\n\r\nexport function calculateFare({\r\n  fareMatrix,\r\n  distanceKm,\r\n  isDiscounted,\r\n  roundingMode = \"ceil\",\r\n}: CalculateFareInput): FareCalculationResult {\r\n  if (!fareMatrix) {\r\n    throw new Error(\"Fare matrix is required.\");\r\n  }\r\n\r\n  if (!Number.isFinite(distanceKm) || distanceKm < 0) {\r\n    throw new Error(\"Distance must be a valid positive number.\");\r\n  }\r\n\r\n  const baseFare = Number(fareMatrix.baseFare || 0);\r\n  const includedKm = Number(fareMatrix.includedKm || 0);\r\n  const perKm = Number(fareMatrix.perKm || 0);\r\n  const discountPercent = Number(fareMatrix.discountPercent || 0);\r\n\r\n  const rawAdditionalKm = Math.max(0, distanceKm - includedKm);\r\n  const chargedAdditionalKm = getChargedAdditionalKm(\r\n    rawAdditionalKm,\r\n    roundingMode\r\n  );\r\n\r\n  const additionalFare = chargedAdditionalKm * perKm;\r\n  const grossFare = baseFare + additionalFare;\r\n\r\n  const discountAmount = isDiscounted\r\n    ? grossFare * (discountPercent / 100)\r\n    : 0;\r\n\r\n  const finalFare = grossFare - discountAmount;\r\n\r\n  return {\r\n    distanceKm: roundMoney(distanceKm),\r\n    chargedDistanceKm: roundMoney(includedKm + chargedAdditionalKm),\r\n\r\n    baseFare: roundMoney(baseFare),\r\n    includedKm: roundMoney(includedKm),\r\n    perKm: roundMoney(perKm),\r\n\r\n    rawAdditionalKm: roundMoney(rawAdditionalKm),\r\n    chargedAdditionalKm: roundMoney(chargedAdditionalKm),\r\n    additionalFare: roundMoney(additionalFare),\r\n\r\n    grossFare: roundMoney(grossFare),\r\n\r\n    isDiscounted,\r\n    discountPercent: roundMoney(discountPercent),\r\n    discountAmount: roundMoney(discountAmount),\r\n\r\n    finalFare: roundMoney(finalFare),\r\n  };\r\n}"
+        }
+    ]
+}

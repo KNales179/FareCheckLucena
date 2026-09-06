@@ -1,0 +1,50 @@
+{
+    "sourceFile": ".gitignore",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 8,
+            "patches": [
+                {
+                    "date": 1782573549193,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1782640909631,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -37,9 +37,8 @@\n *.tsbuildinfo\n \n # generated native folders\n /ios\n-/android\n \n data/routing/*.osm.pbf\n data/routing/graphhopper/*.jar\n data/routing/graphhopper/lucena-gh/\n"
+                },
+                {
+                    "date": 1782641019599,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -37,8 +37,9 @@\n *.tsbuildinfo\n \n # generated native folders\n /ios\n+/android\n \n data/routing/*.osm.pbf\n data/routing/graphhopper/*.jar\n data/routing/graphhopper/lucena-gh/\n"
+                },
+                {
+                    "date": 1782641084994,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -35,12 +35,55 @@\n \n # typescript\n *.tsbuildinfo\n \n+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files\n+\n+# dependencies\n+node_modules/\n+\n+# Expo\n+.expo/\n+dist/\n+web-build/\n+expo-env.d.ts\n+\n+# Native\n+.kotlin/\n+*.orig.*\n+*.jks\n+*.p8\n+*.p12\n+*.key\n+*.mobileprovision\n+\n+# Metro\n+.metro-health-check*\n+\n+# debug\n+npm-debug.*\n+yarn-debug.*\n+yarn-error.*\n+\n+# macOS\n+.DS_Store\n+*.pem\n+\n+# local env files\n+.env*.local\n+\n+# typescript\n+*.tsbuildinfo\n+\n # generated native folders\n /ios\n /android\n \n data/routing/*.osm.pbf\n data/routing/graphhopper/*.jar\n data/routing/graphhopper/lucena-gh/\n+data/routing/lucena-highways.osm.pbf\n+\n+data/routing/*.osm.pbf\n+data/routing/graphhopper/*.jar\n+data/routing/graphhopper/lucena-gh/\n data/routing/lucena-highways.osm.pbf\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1782641094507,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -35,55 +35,12 @@\n \n # typescript\n *.tsbuildinfo\n \n-# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files\n-\n-# dependencies\n-node_modules/\n-\n-# Expo\n-.expo/\n-dist/\n-web-build/\n-expo-env.d.ts\n-\n-# Native\n-.kotlin/\n-*.orig.*\n-*.jks\n-*.p8\n-*.p12\n-*.key\n-*.mobileprovision\n-\n-# Metro\n-.metro-health-check*\n-\n-# debug\n-npm-debug.*\n-yarn-debug.*\n-yarn-error.*\n-\n-# macOS\n-.DS_Store\n-*.pem\n-\n-# local env files\n-.env*.local\n-\n-# typescript\n-*.tsbuildinfo\n-\n # generated native folders\n /ios\n /android\n \n data/routing/*.osm.pbf\n data/routing/graphhopper/*.jar\n data/routing/graphhopper/lucena-gh/\n-data/routing/lucena-highways.osm.pbf\n-\n-data/routing/*.osm.pbf\n-data/routing/graphhopper/*.jar\n-data/routing/graphhopper/lucena-gh/\n data/routing/lucena-highways.osm.pbf\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1782641238593,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -37,10 +37,18 @@\n *.tsbuildinfo\n \n # generated native folders\n /ios\n-/android\n \n+# Keep android/ because FareCheck has custom native GraphHopper code/assets.\n+# Ignore only Android build/cache files.\n+android/.gradle/\n+android/build/\n+android/app/build/\n+android/app/.cxx/\n+android/local.properties\n+android/app/debug.keystore\n+\n data/routing/*.osm.pbf\n data/routing/graphhopper/*.jar\n data/routing/graphhopper/lucena-gh/\n data/routing/lucena-highways.osm.pbf\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1782648897000,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -35,8 +35,10 @@\n \n # typescript\n *.tsbuildinfo\n \n+farecheck-dir.txt\n+\n # generated native folders\n /ios\n \n # Keep android/ because FareCheck has custom native GraphHopper code/assets.\n"
+                },
+                {
+                    "date": 1782648916912,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -37,8 +37,10 @@\n *.tsbuildinfo\n \n farecheck-dir.txt\n \n+/FareCheck-Lucena-Backend\n+\n # generated native folders\n /ios\n \n # Keep android/ because FareCheck has custom native GraphHopper code/assets.\n"
+                },
+                {
+                    "date": 1782648928335,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -37,9 +37,9 @@\n *.tsbuildinfo\n \n farecheck-dir.txt\n \n-/FareCheck-Lucena-Backend\n+FareCheck-Lucena-Backend/\n \n # generated native folders\n /ios\n \n"
+                }
+            ],
+            "date": 1782573549193,
+            "name": "Commit-0",
+            "content": "# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files\n\n# dependencies\nnode_modules/\n\n# Expo\n.expo/\ndist/\nweb-build/\nexpo-env.d.ts\n\n# Native\n.kotlin/\n*.orig.*\n*.jks\n*.p8\n*.p12\n*.key\n*.mobileprovision\n\n# Metro\n.metro-health-check*\n\n# debug\nnpm-debug.*\nyarn-debug.*\nyarn-error.*\n\n# macOS\n.DS_Store\n*.pem\n\n# local env files\n.env*.local\n\n# typescript\n*.tsbuildinfo\n\n# generated native folders\n/ios\n/android\n\ndata/routing/*.osm.pbf\ndata/routing/graphhopper/*.jar\ndata/routing/graphhopper/lucena-gh/\ndata/routing/lucena-highways.osm.pbf"
+        }
+    ]
+}

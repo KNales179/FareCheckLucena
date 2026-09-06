@@ -1,0 +1,18 @@
+{
+    "sourceFile": "android/app/src/main/java/com/todago/FareCheckLucena/routing/GraphHopperRoutingPackage.kt",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1782557625427,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1782557625427,
+            "name": "Commit-0",
+            "content": "package com.todago.FareCheckLucena.routing\r\n\r\nimport com.facebook.react.ReactPackage\r\nimport com.facebook.react.bridge.NativeModule\r\nimport com.facebook.react.bridge.ReactApplicationContext\r\nimport com.facebook.react.uimanager.ViewManager\r\n\r\nclass GraphHopperRoutingPackage : ReactPackage {\r\n  override fun createNativeModules(\r\n    reactContext: ReactApplicationContext\r\n  ): List<NativeModule> {\r\n    return listOf(GraphHopperRoutingModule(reactContext))\r\n  }\r\n\r\n  override fun createViewManagers(\r\n    reactContext: ReactApplicationContext\r\n  ): List<ViewManager<*, *>> {\r\n    return emptyList()\r\n  }\r\n}"
+        }
+    ]
+}

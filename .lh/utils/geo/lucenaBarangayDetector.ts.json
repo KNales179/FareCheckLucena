@@ -1,0 +1,22 @@
+{
+    "sourceFile": "utils/geo/lucenaBarangayDetector.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1782536413215,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1782538943246,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -30,17 +30,12 @@\n \r\n function isPointInPolygon(point: Position, polygon: Position[][]) {\r\n   if (!polygon.length) return false;\r\n \r\n-  const outerRing = polygon[0];\r\n-  const insideOuter = isPointInRing(point, outerRing);\r\n+  if (!isPointInRing(point, polygon[0])) return false;\r\n \r\n-  if (!insideOuter) return false;\r\n-\r\n   for (let i = 1; i < polygon.length; i++) {\r\n-    const hole = polygon[i];\r\n-\r\n-    if (isPointInRing(point, hole)) {\r\n+    if (isPointInRing(point, polygon[i])) {\r\n       return false;\r\n     }\r\n   }\r\n \r\n@@ -72,11 +67,9 @@\n   const feature = LUCENA_BARANGAYS.features.find((item: any) =>\r\n     isPointInGeometry(point, item.geometry)\r\n   );\r\n \r\n-  if (!feature) {\r\n-    return null;\r\n-  }\r\n+  if (!feature) return null;\r\n \r\n   return {\r\n     barangayName: feature.properties?.NAME_3 || \"Unknown Barangay\",\r\n     cityName: feature.properties?.NAME_2 || \"Lucena City\",\r\n"
+                }
+            ],
+            "date": 1782536413215,
+            "name": "Commit-0",
+            "content": "const LUCENA_BARANGAYS = require(\"../../assets/geo/lucena-barangays.json\");\r\n\r\nexport type LucenaBarangayHit = {\r\n  barangayName: string;\r\n  cityName: string;\r\n  provinceName: string;\r\n};\r\n\r\ntype Position = [number, number];\r\n\r\nfunction isPointInRing(point: Position, ring: Position[]) {\r\n  const [lng, lat] = point;\r\n  let inside = false;\r\n\r\n  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {\r\n    const [lngI, latI] = ring[i];\r\n    const [lngJ, latJ] = ring[j];\r\n\r\n    const intersects =\r\n      latI > lat !== latJ > lat &&\r\n      lng < ((lngJ - lngI) * (lat - latI)) / (latJ - latI) + lngI;\r\n\r\n    if (intersects) {\r\n      inside = !inside;\r\n    }\r\n  }\r\n\r\n  return inside;\r\n}\r\n\r\nfunction isPointInPolygon(point: Position, polygon: Position[][]) {\r\n  if (!polygon.length) return false;\r\n\r\n  const outerRing = polygon[0];\r\n  const insideOuter = isPointInRing(point, outerRing);\r\n\r\n  if (!insideOuter) return false;\r\n\r\n  for (let i = 1; i < polygon.length; i++) {\r\n    const hole = polygon[i];\r\n\r\n    if (isPointInRing(point, hole)) {\r\n      return false;\r\n    }\r\n  }\r\n\r\n  return true;\r\n}\r\n\r\nfunction isPointInGeometry(point: Position, geometry: any) {\r\n  if (!geometry) return false;\r\n\r\n  if (geometry.type === \"Polygon\") {\r\n    return isPointInPolygon(point, geometry.coordinates);\r\n  }\r\n\r\n  if (geometry.type === \"MultiPolygon\") {\r\n    return geometry.coordinates.some((polygon: Position[][]) =>\r\n      isPointInPolygon(point, polygon)\r\n    );\r\n  }\r\n\r\n  return false;\r\n}\r\n\r\nexport function findLucenaBarangayByPoint(\r\n  lng: number,\r\n  lat: number\r\n): LucenaBarangayHit | null {\r\n  const point: Position = [lng, lat];\r\n\r\n  const feature = LUCENA_BARANGAYS.features.find((item: any) =>\r\n    isPointInGeometry(point, item.geometry)\r\n  );\r\n\r\n  if (!feature) {\r\n    return null;\r\n  }\r\n\r\n  return {\r\n    barangayName: feature.properties?.NAME_3 || \"Unknown Barangay\",\r\n    cityName: feature.properties?.NAME_2 || \"Lucena City\",\r\n    provinceName: feature.properties?.PROVINCE || \"Quezon\",\r\n  };\r\n}"
+        }
+    ]
+}

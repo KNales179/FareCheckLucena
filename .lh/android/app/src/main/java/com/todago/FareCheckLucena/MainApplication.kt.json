@@ -1,0 +1,22 @@
+{
+    "sourceFile": "android/app/src/main/java/com/todago/FareCheckLucena/MainApplication.kt",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1782557654974,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1782557690587,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -21,10 +21,9 @@\n     ExpoReactHostFactory.getDefaultReactHost(\n       context = applicationContext,\n       packageList =\n         PackageList(this).packages.apply {\n-          // Packages that cannot be autolinked yet can be added manually here, for example:\n-          // add(MyReactNativePackage())\n+          add(GraphHopperRoutingPackage())\n         }\n     )\n   }\n \n"
+                }
+            ],
+            "date": 1782557654974,
+            "name": "Commit-0",
+            "content": "package com.todago.FareCheckLucena\n\nimport android.app.Application\nimport android.content.res.Configuration\n\nimport com.facebook.react.PackageList\nimport com.facebook.react.ReactApplication\nimport com.facebook.react.ReactNativeApplicationEntryPoint.loadReactNative\nimport com.facebook.react.ReactPackage\nimport com.facebook.react.ReactHost\nimport com.facebook.react.common.ReleaseLevel\nimport com.facebook.react.defaults.DefaultNewArchitectureEntryPoint\n\nimport expo.modules.ApplicationLifecycleDispatcher\nimport expo.modules.ExpoReactHostFactory\nimport com.todago.FareCheckLucena.routing.GraphHopperRoutingPackage\n\nclass MainApplication : Application(), ReactApplication {\n\n  override val reactHost: ReactHost by lazy {\n    ExpoReactHostFactory.getDefaultReactHost(\n      context = applicationContext,\n      packageList =\n        PackageList(this).packages.apply {\n          // Packages that cannot be autolinked yet can be added manually here, for example:\n          // add(MyReactNativePackage())\n        }\n    )\n  }\n\n  override fun onCreate() {\n    super.onCreate()\n    DefaultNewArchitectureEntryPoint.releaseLevel = try {\n      ReleaseLevel.valueOf(BuildConfig.REACT_NATIVE_RELEASE_LEVEL.uppercase())\n    } catch (e: IllegalArgumentException) {\n      ReleaseLevel.STABLE\n    }\n    loadReactNative(this)\n    ApplicationLifecycleDispatcher.onApplicationCreate(this)\n  }\n\n  override fun onConfigurationChanged(newConfig: Configuration) {\n    super.onConfigurationChanged(newConfig)\n    ApplicationLifecycleDispatcher.onConfigurationChanged(this, newConfig)\n  }\n}\n"
+        }
+    ]
+}

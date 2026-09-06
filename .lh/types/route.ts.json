@@ -1,0 +1,42 @@
+{
+    "sourceFile": "types/route.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 6,
+            "patches": [
+                {
+                    "date": 1782556701412,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1782587518477,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -0,0 +1,15 @@\n+export type RoutingGraphDataSource = \"embedded\" | \"downloaded\" | \"graphhopper\";\r\n+\r\n+export type RoutingGraphPrepareStatus = \"ready\" | \"updated\" | \"failed\";\r\n+\r\n+export type RoutingGraphPrepareResult = {\r\n+  status: RoutingGraphPrepareStatus;\r\n+  message: string;\r\n+  source: RoutingGraphDataSource;\r\n+  activeFolderName?: string;\r\n+  folderName?: string;\r\n+  version?: number;\r\n+  graphHopperVersion?: string;\r\n+  profile?: string;\r\n+  savedAt?: number;\r\n+};\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1782587530617,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -11,33 +11,5 @@\n   version?: number;\r\n   graphHopperVersion?: string;\r\n   profile?: string;\r\n   savedAt?: number;\r\n-};\n-export type RouteCoordinate = {\r\n-  lng: number;\r\n-  lat: number;\r\n-};\r\n-\r\n-export type RouteGeometry = {\r\n-  type: \"LineString\";\r\n-  coordinates: [number, number][];\r\n-};\r\n-\r\n-export type RouteDistanceSource = \"graphhopper\" | \"manual-dev\";\r\n-\r\n-export type RouteCalculationStatus =\r\n-  | \"idle\"\r\n-  | \"missing-points\"\r\n-  | \"routing-unavailable\"\r\n-  | \"calculating\"\r\n-  | \"ready\"\r\n-  | \"failed\";\r\n-\r\n-export type RouteCalculationResult = {\r\n-  status: RouteCalculationStatus;\r\n-  distanceKm: number;\r\n-  durationSeconds?: number;\r\n-  geometry?: RouteGeometry;\r\n-  source: RouteDistanceSource;\r\n-  message?: string;\r\n };\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1782587729222,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -11,5 +11,10 @@\n   version?: number;\r\n   graphHopperVersion?: string;\r\n   profile?: string;\r\n   savedAt?: number;\r\n+};\r\n+\r\n+export type RouteCoordinate = {\r\n+  lng: number;\r\n+  lat: number;\r\n };\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1782587941514,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -12,9 +12,4 @@\n   graphHopperVersion?: string;\r\n   profile?: string;\r\n   savedAt?: number;\r\n };\r\n-\r\n-export type RouteCoordinate = {\r\n-  lng: number;\r\n-  lat: number;\r\n-};\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1782588099251,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,4 +1,34 @@\n+export type RouteCoordinate = {\r\n+  lng: number;\r\n+  lat: number;\r\n+};\r\n+\r\n+export type RouteGeometry = {\r\n+  type: \"LineString\";\r\n+  coordinates: [number, number][];\r\n+};\r\n+\r\n+export type RouteDistanceSource = \"graphhopper\" | \"manual-dev\";\r\n+\r\n+export type RouteCalculationStatus =\r\n+  | \"idle\"\r\n+  | \"missing-points\"\r\n+  | \"routing-unavailable\"\r\n+  | \"calculating\"\r\n+  | \"ready\"\r\n+  | \"failed\";\r\n+\r\n+export type RouteCalculationResult = {\r\n+  status: RouteCalculationStatus;\r\n+  distanceKm: number;\r\n+  durationSeconds?: number;\r\n+  geometry?: RouteGeometry;\r\n+  source: RouteDistanceSource;\r\n+  message?: string;\r\n+  graphFolderName?: string;\r\n+};\r\n+\r\n export type RoutingGraphDataSource = \"embedded\" | \"downloaded\" | \"graphhopper\";\r\n \r\n export type RoutingGraphPrepareStatus = \"ready\" | \"updated\" | \"failed\";\r\n \r\n@@ -11,5 +41,5 @@\n   version?: number;\r\n   graphHopperVersion?: string;\r\n   profile?: string;\r\n   savedAt?: number;\r\n-};\r\n+};\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1782594115570,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -29,9 +29,13 @@\n };\r\n \r\n export type RoutingGraphDataSource = \"embedded\" | \"downloaded\" | \"graphhopper\";\r\n \r\n-export type RoutingGraphPrepareStatus = \"ready\" | \"updated\" | \"failed\";\r\n+export type RoutingGraphPrepareStatus =\r\n+  | \"ready\"\r\n+  | \"updated\"\r\n+  | \"up-to-date\"\r\n+  | \"failed\";\r\n \r\n export type RoutingGraphPrepareResult = {\r\n   status: RoutingGraphPrepareStatus;\r\n   message: string;\r\n@@ -41,5 +45,21 @@\n   version?: number;\r\n   graphHopperVersion?: string;\r\n   profile?: string;\r\n   savedAt?: number;\r\n+  sha256?: string | null;\r\n+  sizeBytes?: number;\r\n+};\r\n+\r\n+export type RoutingGraphRemoteMetadata = {\r\n+  enabled: boolean;\r\n+  version: number;\r\n+  dataType: \"graphhopper-cache\";\r\n+  graphHopperVersion: string;\r\n+  profile: string;\r\n+  source: string;\r\n+  generatedAt: string | null;\r\n+  fileName: string;\r\n+  sizeBytes: number;\r\n+  sha256: string | null;\r\n+  endpoint: string;\r\n };\n\\ No newline at end of file\n"
+                }
+            ],
+            "date": 1782556701412,
+            "name": "Commit-0",
+            "content": "export type RouteCoordinate = {\r\n  lng: number;\r\n  lat: number;\r\n};\r\n\r\nexport type RouteGeometry = {\r\n  type: \"LineString\";\r\n  coordinates: [number, number][];\r\n};\r\n\r\nexport type RouteDistanceSource = \"graphhopper\" | \"manual-dev\";\r\n\r\nexport type RouteCalculationStatus =\r\n  | \"idle\"\r\n  | \"missing-points\"\r\n  | \"routing-unavailable\"\r\n  | \"calculating\"\r\n  | \"ready\"\r\n  | \"failed\";\r\n\r\nexport type RouteCalculationResult = {\r\n  status: RouteCalculationStatus;\r\n  distanceKm: number;\r\n  durationSeconds?: number;\r\n  geometry?: RouteGeometry;\r\n  source: RouteDistanceSource;\r\n  message?: string;\r\n};"
+        }
+    ]
+}

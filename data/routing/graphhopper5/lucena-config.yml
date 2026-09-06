@@ -1,0 +1,27 @@
+graphhopper:
+  datareader.file: ../lucena-routing.osm.pbf
+  graph.location: lucena-gh
+
+  profiles:
+    - name: car
+      vehicle: car
+      weighting: fastest
+      turn_costs: false
+
+  profiles_ch:
+    - profile: car
+
+server:
+  application_connectors:
+    - type: http
+      port: 8989
+      bind_host: localhost
+  admin_connectors:
+    - type: http
+      port: 8990
+      bind_host: localhost
+
+logging:
+  level: INFO
+  appenders:
+    - type: console

@@ -1,0 +1,49 @@
+{
+  "expo": {
+    "name": "FareCheck-Lucena",
+    "slug": "FareCheck-Lucena",
+    "version": "1.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/IconFC.png",
+    "scheme": "farechecklucena",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/images/IconFC.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.todago.FareCheckLucena"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/IconFC.png"
+    },
+    "plugins": [
+      "expo-router",
+      "@maplibre/maplibre-react-native",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/FareCheck.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff"
+        }
+      ],
+      "expo-asset"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "35eb8fea-34a4-4078-abe3-1372c7ccc58f"
+      }
+    }
+  }
+}
