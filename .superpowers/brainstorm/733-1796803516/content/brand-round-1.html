@@ -1,0 +1,132 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Figtree:wght@400;600&family=Unbounded:wght@500;800&family=DM+Sans:wght@400;600&family=Fraunces:opsz,wght@9..144,500;9..144,800&family=Manrope:wght@400;600&family=Archivo:wdth,wght@125,800&family=Archivo:wght@400&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  .sec{margin:34px 0 10px}
+  .sec h3{font-size:20px;margin-bottom:4px}
+  .names .card-image{height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+  .nm{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:44px;letter-spacing:-1.5px;line-height:1}
+  .tg{font-size:13px;opacity:.7}
+  .pal{display:flex;gap:0;height:220px}
+  .pal>div{flex:1;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+  .sw{display:flex;gap:6px}
+  .sw i{width:22px;height:22px;border-radius:6px;display:block;border:1px solid rgba(128,128,128,.25)}
+  .mini{border-radius:12px;padding:10px 12px}
+  .mini .f{font-size:30px;font-weight:800;line-height:1}
+  .mini .b{display:inline-block;margin-top:8px;font-size:11px;font-weight:700;padding:6px 10px;border-radius:8px}
+  .md{font-size:10px;text-transform:uppercase;letter-spacing:.14em;opacity:.6}
+  .type .card-image{height:230px;padding:20px;display:flex;flex-direction:column;justify-content:center;background:#fafafa;color:#151515}
+</style>
+
+<h2>Brand, round 1: name, colors, type</h2>
+<p class="subtitle">Pick one in each row (click it). Logos come next, built on the name you choose, then the logo animation. Mix freely: "name B, colors 3, type 2".</p>
+
+<!-- ===================== NAMES ===================== -->
+<div class="sec"><h3>1 · Name</h3><p class="subtitle">I'll check app stores and domains for the one you pick before we commit.</p></div>
+<div class="cards names">
+  <div class="card" data-choice="name-pasaheck" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#fff7e6"><div class="nm" style="color:#1d1a3a">Pasaheck</div><div class="tg">pasahe + check</div></div>
+    <div class="card-body"><h3>A · Pasaheck</h3><p>"Pasahe" (fare) + "check". Keeps the FareCheck idea but sounds Filipino. Playful, easy to say, easy to remember.</p></div>
+  </div>
+  <div class="card" data-choice="name-sukli" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#eef7e6"><div class="nm" style="color:#14301c">Sukli</div><div class="tg">the change you get back</div></div>
+    <div class="card-body"><h3>B · Sukli</h3><p>"Sukli" is the change handed back after you pay. Says "you get what's fair back". Short, warm, very local.</p></div>
+  </div>
+  <div class="card" data-choice="name-tama" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#f2eefb"><div class="nm" style="color:#24163f">Tama</div><div class="tg">tama ang pasahe · the fare is right</div></div>
+    <div class="card-body"><h3>C · Tama</h3><p>"Tama" means correct. The whole promise in one word: the right fare. Works as a check-mark in the logo.</p></div>
+  </div>
+  <div class="card" data-choice="name-ruta" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#e8f4f3"><div class="nm" style="color:#06302e">Ruta</div><div class="tg">route, then fare</div></div>
+    <div class="card-body"><h3>D · Ruta</h3><p>"Ruta" is route. Leans on the map side: draw the trip, get the price. Room to grow to jeepneys and buses later.</p></div>
+  </div>
+</div>
+
+<!-- ===================== COLORS ===================== -->
+<div class="sec"><h3>2 · Color scheme (light + dark)</h3><p class="subtitle">Each scheme shown in light mode (left) and dark mode (right). The app follows the phone's setting, with a manual switch.</p></div>
+<div class="cards">
+
+  <div class="card" data-choice="color-kalamansi" onclick="toggleSelect(this)">
+    <div class="card-image"><div class="pal">
+      <div style="background:#f6f8ee;color:#16260f"><span class="md">Light</span>
+        <div class="mini" style="background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06)"><div class="f">₱35</div><span class="b" style="background:#b6e02a;color:#16260f">Check fare</span></div>
+        <div class="sw"><i style="background:#f6f8ee"></i><i style="background:#16260f"></i><i style="background:#b6e02a"></i><i style="background:#2f7d32"></i><i style="background:#ff7a45"></i></div></div>
+      <div style="background:#0e1710;color:#eaf3df"><span class="md">Dark</span>
+        <div class="mini" style="background:#17241a"><div class="f" style="color:#c6ef3a">₱35</div><span class="b" style="background:#c6ef3a;color:#0e1710">Check fare</span></div>
+        <div class="sw"><i style="background:#0e1710"></i><i style="background:#eaf3df"></i><i style="background:#c6ef3a"></i><i style="background:#5bbf62"></i><i style="background:#ff8f61"></i></div></div>
+    </div></div>
+    <div class="card-body"><h3>1 · Kalamansi</h3><p>Zesty lime on deep leaf green, orange for warnings. Fresh, energetic, unmistakable on a phone screen.</p></div>
+  </div>
+
+  <div class="card" data-choice="color-dapithapon" onclick="toggleSelect(this)">
+    <div class="card-image"><div class="pal">
+      <div style="background:#fbf4ee;color:#1d1a3a"><span class="md">Light</span>
+        <div class="mini" style="background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06)"><div class="f" style="color:#e8572a">₱35</div><span class="b" style="background:#1d1a3a;color:#fff">Check fare</span></div>
+        <div class="sw"><i style="background:#fbf4ee"></i><i style="background:#1d1a3a"></i><i style="background:#ff6b3d"></i><i style="background:#ffb347"></i><i style="background:#4a6cf7"></i></div></div>
+      <div style="background:#15132a;color:#f3eefa"><span class="md">Dark</span>
+        <div class="mini" style="background:#211e3d"><div class="f" style="color:#ff7d52">₱35</div><span class="b" style="background:#ff7d52;color:#15132a">Check fare</span></div>
+        <div class="sw"><i style="background:#15132a"></i><i style="background:#f3eefa"></i><i style="background:#ff7d52"></i><i style="background:#ffc46b"></i><i style="background:#7b93ff"></i></div></div>
+    </div></div>
+    <div class="card-body"><h3>2 · Dapithapon (dusk)</h3><p>Manila Bay sunset: coral orange on deep indigo. Warm and friendly; the dark mode is the star.</p></div>
+  </div>
+
+  <div class="card" data-choice="color-dagat" onclick="toggleSelect(this)">
+    <div class="card-image"><div class="pal">
+      <div style="background:#f4f1e9;color:#0b2b2a"><span class="md">Light</span>
+        <div class="mini" style="background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06)"><div class="f" style="color:#0d8f8b">₱35</div><span class="b" style="background:#0d8f8b;color:#fff">Check fare</span></div>
+        <div class="sw"><i style="background:#f4f1e9"></i><i style="background:#0b2b2a"></i><i style="background:#0d8f8b"></i><i style="background:#e9c46a"></i><i style="background:#e76f51"></i></div></div>
+      <div style="background:#071d1c;color:#e6f2ef"><span class="md">Dark</span>
+        <div class="mini" style="background:#0e2a28"><div class="f" style="color:#2ec4b6">₱35</div><span class="b" style="background:#2ec4b6;color:#071d1c">Check fare</span></div>
+        <div class="sw"><i style="background:#071d1c"></i><i style="background:#e6f2ef"></i><i style="background:#2ec4b6"></i><i style="background:#f1cf7a"></i><i style="background:#f08a6c"></i></div></div>
+    </div></div>
+    <div class="card-body"><h3>3 · Dagat (sea)</h3><p>Island teal on white sand, a touch of gold. Calm and trustworthy; reads clearly in sunlight.</p></div>
+  </div>
+
+  <div class="card" data-choice="color-ube" onclick="toggleSelect(this)">
+    <div class="card-image"><div class="pal">
+      <div style="background:#f7f3fb;color:#24163f"><span class="md">Light</span>
+        <div class="mini" style="background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06)"><div class="f" style="color:#6b3fd4">₱35</div><span class="b" style="background:#f2b84b;color:#24163f">Check fare</span></div>
+        <div class="sw"><i style="background:#f7f3fb"></i><i style="background:#24163f"></i><i style="background:#6b3fd4"></i><i style="background:#f2b84b"></i><i style="background:#e5486b"></i></div></div>
+      <div style="background:#140d22;color:#f1ebfb"><span class="md">Dark</span>
+        <div class="mini" style="background:#20163a"><div class="f" style="color:#a685ff">₱35</div><span class="b" style="background:#f5c35e;color:#140d22">Check fare</span></div>
+        <div class="sw"><i style="background:#140d22"></i><i style="background:#f1ebfb"></i><i style="background:#a685ff"></i><i style="background:#f5c35e"></i><i style="background:#ff6f8e"></i></div></div>
+    </div></div>
+    <div class="card-body"><h3>4 · Ube</h3><p>Purple yam with mango gold. Playful and very Filipino; stands out from every other map app.</p></div>
+  </div>
+</div>
+
+<!-- ===================== TYPE ===================== -->
+<div class="sec"><h3>3 · Typography</h3><p class="subtitle">A headline font + a reading font. All free and bundled in the app so they work offline.</p></div>
+<div class="cards type">
+  <div class="card" data-choice="type-bricolage" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div style="font-family:'Bricolage Grotesque';font-weight:800;font-size:54px;letter-spacing:-2px;line-height:1">₱35.00</div>
+      <div style="font-family:'Bricolage Grotesque';font-weight:800;font-size:22px;margin-top:8px">Tama ang pasahe.</div>
+      <div style="font-family:'Figtree';font-size:14px;margin-top:6px;opacity:.75">4.2 km from SM Lucena to Dalahican. First 2 km ₱20, then ₱5 per km.</div>
+    </div>
+    <div class="card-body"><h3>A · Bricolage Grotesque + Figtree</h3><p>Quirky, characterful headlines; friendly, clean body. Modern indie-app feel.</p></div>
+  </div>
+  <div class="card" data-choice="type-unbounded" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div style="font-family:'Unbounded';font-weight:800;font-size:46px;letter-spacing:-1px;line-height:1">₱35.00</div>
+      <div style="font-family:'Unbounded';font-weight:500;font-size:19px;margin-top:10px">Tama ang pasahe.</div>
+      <div style="font-family:'DM Sans';font-size:14px;margin-top:6px;opacity:.75">4.2 km from SM Lucena to Dalahican. First 2 km ₱20, then ₱5 per km.</div>
+    </div>
+    <div class="card-body"><h3>B · Unbounded + DM Sans</h3><p>Wide, round, bold headlines; neutral body. Techy and confident, great for big numbers.</p></div>
+  </div>
+  <div class="card" data-choice="type-fraunces" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div style="font-family:'Fraunces';font-weight:800;font-size:56px;letter-spacing:-1px;line-height:1">₱35.00</div>
+      <div style="font-family:'Fraunces';font-weight:500;font-size:22px;margin-top:8px;font-style:italic">Tama ang pasahe.</div>
+      <div style="font-family:'Manrope';font-size:14px;margin-top:6px;opacity:.75">4.2 km from SM Lucena to Dalahican. First 2 km ₱20, then ₱5 per km.</div>
+    </div>
+    <div class="card-body"><h3>C · Fraunces + Manrope</h3><p>Soft, warm serif headlines; crisp body. Editorial and trustworthy, like a well-made receipt.</p></div>
+  </div>
+  <div class="card" data-choice="type-archivo" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div style="font-family:'IBM Plex Mono';font-weight:500;font-size:50px;letter-spacing:-2px;line-height:1">₱35.00</div>
+      <div style="font-family:'Archivo';font-stretch:125%;font-weight:800;font-size:20px;margin-top:10px;text-transform:uppercase">Tama ang pasahe.</div>
+      <div style="font-family:'Archivo';font-size:14px;margin-top:6px;opacity:.75">4.2 km from SM Lucena to Dalahican. First 2 km ₱20, then ₱5 per km.</div>
+    </div>
+    <div class="card-body"><h3>D · Archivo Expanded + Plex Mono</h3><p>Wide signage-style caps with meter-like mono numbers. Feels like a taxi meter or a transit sign.</p></div>
+  </div>
+</div>

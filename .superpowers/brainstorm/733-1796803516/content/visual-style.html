@@ -1,0 +1,137 @@
+<h2>Which look feels like your FareCheck?</h2>
+<p class="subtitle">Same screen three ways: 3D map with the route, your city's fare table picked automatically, the fare sheet at the bottom. Click the one closest to what you picture; we'll refine from there.</p>
+
+<style>
+  .phones{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+  .ph{width:270px;height:560px;border-radius:34px;overflow:hidden;position:relative;box-shadow:0 18px 40px rgba(0,0,0,.25);border:7px solid #111;font-family:system-ui,sans-serif}
+  .map{position:absolute;inset:0;perspective:420px;overflow:hidden}
+  .ground{position:absolute;left:-60%;right:-60%;top:8%;bottom:-40%;transform:rotateX(52deg);transform-origin:50% 0}
+  .road{position:absolute;border-radius:3px}
+  .blk{position:absolute;border-radius:2px}
+  .route{position:absolute;inset:0;pointer-events:none}
+  .top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .chip{font-size:11px;padding:7px 10px;border-radius:999px;font-weight:600;white-space:nowrap}
+  .tog{display:flex;align-items:center;gap:6px;font-size:10px;padding:6px 8px;border-radius:999px;font-weight:600}
+  .sw{width:26px;height:15px;border-radius:999px;position:relative}
+  .sw i{position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%}
+  .sheet{position:absolute;left:0;right:0;bottom:0;padding:16px 16px 18px;border-radius:22px 22px 0 0}
+  .grab{width:36px;height:4px;border-radius:4px;margin:0 auto 12px;opacity:.35}
+  .row{display:flex;justify-content:space-between;font-size:11px;margin-top:5px}
+  .seg{display:flex;border-radius:10px;padding:3px;margin:10px 0 4px;font-size:11px;font-weight:600}
+  .seg span{flex:1;text-align:center;padding:6px 0;border-radius:8px}
+  .fare{font-size:44px;font-weight:800;line-height:1;letter-spacing:-1px}
+  .lbl{font-size:10px;text-transform:uppercase;letter-spacing:.12em;opacity:.65}
+  .src{font-size:9px;opacity:.6;margin-top:8px}
+  .pin{position:absolute;width:14px;height:14px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+</style>
+
+<div class="cards">
+
+<!-- A: Night -->
+<div class="card" data-choice="a-night" onclick="toggleSelect(this)">
+<div class="card-image" style="background:#0d1117;padding:18px 0">
+<div class="phones"><div class="ph" style="background:#0b0f17">
+  <div class="map"><div class="ground" style="background:#121826">
+    <div class="road" style="left:10%;right:10%;top:30%;height:7px;background:#2a3346"></div>
+    <div class="road" style="left:46%;width:7px;top:0;bottom:0;background:#2a3346"></div>
+    <div class="road" style="left:10%;right:30%;top:62%;height:5px;background:#232b3b"></div>
+    <div class="blk" style="left:20%;top:36%;width:40px;height:30px;background:#1c2435;box-shadow:0 -14px 0 #273149"></div>
+    <div class="blk" style="left:55%;top:40%;width:50px;height:26px;background:#1c2435;box-shadow:0 -20px 0 #2b3650"></div>
+    <div class="blk" style="left:30%;top:12%;width:36px;height:22px;background:#1c2435;box-shadow:0 -10px 0 #273149"></div>
+    <div class="blk" style="left:62%;top:10%;width:30px;height:26px;background:#1c2435;box-shadow:0 -16px 0 #2b3650"></div>
+  </div>
+  <svg class="route" viewBox="0 0 256 546"><path d="M70 330 C 110 300, 120 250, 128 210 S 170 150, 196 130" stroke="#ffb020" stroke-width="5" fill="none" stroke-linecap="round" style="filter:drop-shadow(0 0 6px #ffb020)"/></svg>
+  <div class="pin" style="left:63px;top:323px;background:#3ddc97"></div>
+  <div class="pin" style="left:189px;top:123px;background:#ffb020"></div>
+  </div>
+  <div class="top">
+    <div class="chip" style="background:rgba(255,255,255,.08);color:#e8ecf3;backdrop-filter:blur(6px)">📍 Lucena City</div>
+    <div class="tog" style="background:rgba(255,255,255,.08);color:#e8ecf3">My location <span class="sw" style="background:#3a4356"><i style="background:#9aa4b8"></i></span></div>
+  </div>
+  <div class="sheet" style="background:#151b26;color:#e8ecf3">
+    <div class="grab" style="background:#fff"></div>
+    <div class="lbl">Estimated fare</div>
+    <div style="display:flex;align-items:baseline;justify-content:space-between"><div class="fare" style="color:#ffb020">₱35</div><div style="font-size:12px;opacity:.7">4.2 km · ~12 min</div></div>
+    <div class="seg" style="background:#0e131c"><span style="background:#ffb020;color:#111">Regular</span><span>Special</span><span>20% off</span></div>
+    <div class="row"><span style="opacity:.7">First 2 km</span><span>₱20.00</span></div>
+    <div class="row"><span style="opacity:.7">3 km × ₱5</span><span>₱15.00</span></div>
+    <div class="src">Lucena City fare table · Ord. passed 2023 · checked Dec 2026</div>
+  </div>
+</div></div>
+</div>
+<div class="card-body"><h3>A · Night drive</h3><p>Dark map, glowing amber route, big fare number. Feels like a modern nav app; the route and fare pop the most.</p></div>
+</div>
+
+<!-- B: Daylight -->
+<div class="card" data-choice="b-daylight" onclick="toggleSelect(this)">
+<div class="card-image" style="background:#efe9df;padding:18px 0">
+<div class="phones"><div class="ph" style="background:#f4efe6">
+  <div class="map"><div class="ground" style="background:#ece6da">
+    <div class="road" style="left:10%;right:10%;top:30%;height:7px;background:#fff"></div>
+    <div class="road" style="left:46%;width:7px;top:0;bottom:0;background:#fff"></div>
+    <div class="road" style="left:10%;right:30%;top:62%;height:5px;background:#fbf8f2"></div>
+    <div class="blk" style="left:20%;top:36%;width:40px;height:30px;background:#ddd4c4;box-shadow:0 -14px 0 #e8e0d2"></div>
+    <div class="blk" style="left:55%;top:40%;width:50px;height:26px;background:#ddd4c4;box-shadow:0 -20px 0 #e8e0d2"></div>
+    <div class="blk" style="left:30%;top:12%;width:36px;height:22px;background:#cfe3c8"></div>
+    <div class="blk" style="left:62%;top:10%;width:30px;height:26px;background:#ddd4c4;box-shadow:0 -16px 0 #e8e0d2"></div>
+  </div>
+  <svg class="route" viewBox="0 0 256 546"><path d="M70 330 C 110 300, 120 250, 128 210 S 170 150, 196 130" stroke="#1f5c4a" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+  <div class="pin" style="left:63px;top:323px;background:#1f5c4a"></div>
+  <div class="pin" style="left:189px;top:123px;background:#d9542b"></div>
+  </div>
+  <div class="top">
+    <div class="chip" style="background:#fffdf8;color:#22201c;box-shadow:0 2px 8px rgba(0,0,0,.08)">📍 Lucena City</div>
+    <div class="tog" style="background:#fffdf8;color:#22201c;box-shadow:0 2px 8px rgba(0,0,0,.08)">My location <span class="sw" style="background:#d8d0c2"><i style="background:#fff"></i></span></div>
+  </div>
+  <div class="sheet" style="background:#fffdf8;color:#22201c;box-shadow:0 -6px 24px rgba(0,0,0,.08)">
+    <div class="grab" style="background:#22201c"></div>
+    <div class="lbl">Estimated fare</div>
+    <div style="display:flex;align-items:baseline;justify-content:space-between"><div class="fare" style="font-family:Georgia,serif;font-weight:700;color:#1f5c4a">₱35</div><div style="font-size:12px;opacity:.6">4.2 km · ~12 min</div></div>
+    <div class="seg" style="background:#f1ebe0"><span style="background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1)">Regular</span><span>Special</span><span>20% off</span></div>
+    <div class="row"><span style="opacity:.6">First 2 km</span><span>₱20.00</span></div>
+    <div class="row"><span style="opacity:.6">3 km × ₱5</span><span>₱15.00</span></div>
+    <div class="src">Lucena City fare table · Ord. passed 2023 · checked Dec 2026</div>
+  </div>
+</div></div>
+</div>
+<div class="card-body"><h3>B · Daylight paper</h3><p>Light map like Resolve UK, warm paper tones, serif fare. Calm and trustworthy; easy to read outside in sunlight.</p></div>
+</div>
+
+<!-- C: Signage -->
+<div class="card" data-choice="c-signage" onclick="toggleSelect(this)">
+<div class="card-image" style="background:#1d3fbf;padding:18px 0">
+<div class="phones"><div class="ph" style="background:#f7f3ea">
+  <div class="map"><div class="ground" style="background:#eef0f4">
+    <div class="road" style="left:10%;right:10%;top:30%;height:7px;background:#fff"></div>
+    <div class="road" style="left:46%;width:7px;top:0;bottom:0;background:#fff"></div>
+    <div class="road" style="left:10%;right:30%;top:62%;height:5px;background:#fff"></div>
+    <div class="blk" style="left:20%;top:36%;width:40px;height:30px;background:#d6dbe6;box-shadow:0 -14px 0 #e3e7ef"></div>
+    <div class="blk" style="left:55%;top:40%;width:50px;height:26px;background:#d6dbe6;box-shadow:0 -20px 0 #e3e7ef"></div>
+    <div class="blk" style="left:30%;top:12%;width:36px;height:22px;background:#d6dbe6;box-shadow:0 -10px 0 #e3e7ef"></div>
+    <div class="blk" style="left:62%;top:10%;width:30px;height:26px;background:#d6dbe6;box-shadow:0 -16px 0 #e3e7ef"></div>
+  </div>
+  <svg class="route" viewBox="0 0 256 546"><path d="M70 330 C 110 300, 120 250, 128 210 S 170 150, 196 130" stroke="#e23b2e" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="1 0"/></svg>
+  <div class="pin" style="left:63px;top:323px;background:#1d3fbf"></div>
+  <div class="pin" style="left:189px;top:123px;background:#e23b2e"></div>
+  </div>
+  <div class="top">
+    <div class="chip" style="background:#ffd23f;color:#111;border:2px solid #111">📍 LUCENA CITY</div>
+    <div class="tog" style="background:#fff;color:#111;border:2px solid #111">GPS <span class="sw" style="background:#ccc"><i style="background:#fff;box-shadow:0 0 0 1px #111"></i></span></div>
+  </div>
+  <div class="sheet" style="background:#1d3fbf;color:#fff">
+    <div class="grab" style="background:#fff"></div>
+    <div class="lbl" style="color:#ffd23f;opacity:1">Pamasahe · Fare</div>
+    <div style="display:flex;align-items:baseline;justify-content:space-between"><div class="fare" style="color:#ffd23f;font-size:50px;font-weight:900">₱35</div><div style="font-size:12px">4.2 km</div></div>
+    <div class="seg" style="background:rgba(0,0,0,.25)"><span style="background:#ffd23f;color:#111">Regular</span><span>Special</span><span>20% off</span></div>
+    <div class="row"><span style="opacity:.8">First 2 km</span><span>₱20.00</span></div>
+    <div class="row"><span style="opacity:.8">3 km × ₱5</span><span>₱15.00</span></div>
+    <div class="src" style="opacity:.75">Lucena City fare table · Ord. passed 2023 · checked Dec 2026</div>
+  </div>
+</div></div>
+</div>
+<div class="card-body"><h3>C · Street signage</h3><p>Bold blue, yellow and red borrowed from Filipino road and jeepney signs, chunky type, a bit of Tagalog. Most personality, most local.</p></div>
+</div>
+
+</div>
+
+<p class="subtitle" style="margin-top:22px">Mockups are rough: the real map is MapLibre in 3D with actual buildings, and GSAP animates the route drawing in, the fare counting up, and the sheet sliding up.</p>
